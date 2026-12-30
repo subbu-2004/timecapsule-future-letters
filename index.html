@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TimeCapsule – Letters to My Future Self</title>
+  <meta name="description" content="Write heartfelt letters to your future self and unlock them when the chosen date arrives. Private, simple, and stored right in your browser.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Header & Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand" data-nav="home" aria-label="TimeCapsule Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 22" width="26" height="20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="1.25" y="1.25" width="25.5" height="19.5" rx="3" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M2 3L14 12.2L26 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="14" cy="12" r="2.2" fill="var(--accent-lavender)"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">TimeCapsule</span>
+          <span class="brand-sub">Letters to My Future Self</span>
+        </span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="nav-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="site-nav"
+      >
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+        <a href="#home" class="nav-link active" data-nav="home">Home</a>
+        <a href="#create" class="nav-link" data-nav="create">Write Letter</a>
+        <a href="#capsules" class="nav-link" data-nav="capsules">
+          My Capsules
+          <span class="nav-count" id="nav-capsule-count" aria-label="Saved capsules count">0</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="site-main">
+    <!-- ==================== HOME VIEW ==================== -->
+    <section id="view-home" class="view active" aria-labelledby="hero-heading">
+      <div class="container">
+        <div class="hero">
+          <div class="hero-content">
+            <p class="eyebrow">A quiet place for future reflections</p>
+            <h1 id="hero-heading" class="hero-title">
+              A Message From Your Past, A Surprise From Your Future.
+            </h1>
+            <p class="hero-description">
+              Seal your thoughts, hopes, and small moments in a digital envelope today.
+              Choose a date ahead, and return when the day arrives to rediscover the words
+              you left behind for yourself.
+            </p>
+
+            <div class="hero-actions">
+              <button type="button" class="btn btn-primary btn-lg" id="hero-cta-btn" data-go="create">
+                Create Your First Time Capsule
+              </button>
+              <button type="button" class="btn btn-secondary btn-lg" id="hero-view-btn" data-go="capsules" hidden>
+                View My Capsules
+              </button>
+            </div>
+
+            <div class="capsule-stat-strip" aria-live="polite">
+              <div class="stat-pill">
+                <span class="stat-value" id="home-total-count">0</span>
+                <span class="stat-label" id="home-total-label">Saved Capsules</span>
+              </div>
+              <span class="stat-divider" aria-hidden="true"></span>
+              <div class="stat-pill">
+                <span class="stat-value" id="home-locked-count">0</span>
+                <span class="stat-label">Waiting</span>
+              </div>
+              <span class="stat-divider" aria-hidden="true"></span>
+              <div class="stat-pill">
+                <span class="stat-value" id="home-unlocked-count">0</span>
+                <span class="stat-label">Ready to Open</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual" aria-hidden="true">
+            <div class="decorative-envelope">
+              <div class="dec-env-back"></div>
+              <div class="dec-env-letter">
+                <span class="dec-line dec-line-date">Sealed Today</span>
+                <span class="dec-line dec-line-title"></span>
+                <span class="dec-line"></span>
+                <span class="dec-line"></span>
+                <span class="dec-line dec-line-short"></span>
+              </div>
+              <div class="dec-env-front"></div>
+              <div class="dec-env-flap"></div>
+              <div class="dec-wax-seal">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 20.5s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10.5c0 5.6-7 10-7 10Z"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="how-it-works">
+          <div class="step-card">
+            <span class="step-number">01</span>
+            <h2 class="step-title">Write Honestly</h2>
+            <p class="step-text">Capture what you feel today—your dreams, lessons, or a simple hello.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-number">02</span>
+            <h2 class="step-title">Seal for Later</h2>
+            <p class="step-text">Pick a future opening date and let your letter rest safely until then.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-number">03</span>
+            <h2 class="step-title">Unfold &amp; Remember</h2>
+            <p class="step-text">When the countdown reaches zero, open your envelope and read your past self.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CREATE CAPSULE VIEW ==================== -->
+    <section id="view-create" class="view" aria-labelledby="create-heading">
+      <div class="container container-narrow">
+        <div class="section-header">
+          <p class="eyebrow">New Time Capsule</p>
+          <h1 id="create-heading" class="section-title">Write a Letter to Your Future Self</h1>
+          <p class="section-subtitle">
+            Everything stays privately inside your browser’s local storage. Choose a date ahead to seal this letter.
+          </p>
+        </div>
+
+        <form id="capsule-form" class="letter-paper-form" novalidate>
+          <div class="paper-top-meta">
+            <span id="form-today-label">Today</span>
+            <span class="paper-stamp">Sealed Locally</span>
+          </div>
+
+          <div class="form-group">
+            <label for="letter-title" class="form-label">
+              Letter Title <span class="required-mark" aria-hidden="true">*</span>
+            </label>
+            <input
+              type="text"
+              id="letter-title"
+              name="title"
+              class="form-input"
+              maxlength="120"
+              placeholder="e.g., A note before my next chapter"
+              autocomplete="off"
+              required
+              aria-describedby="title-error"
+            >
+            <div class="field-footer">
+              <span class="field-error" id="title-error" role="alert"></span>
+              <span class="char-hint" id="title-count">0 / 120</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="letter-message" class="form-label">
+              Your Message <span class="required-mark" aria-hidden="true">*</span>
+            </label>
+            <textarea
+              id="letter-message"
+              name="message"
+              class="form-textarea"
+              rows="8"
+              maxlength="10000"
+              placeholder="Dear future me,&#10;&#10;Take a breath and remember what mattered to you right now..."
+              required
+              aria-describedby="message-error"
+            ></textarea>
+            <div class="field-footer">
+              <span class="field-error" id="message-error" role="alert"></span>
+              <span class="char-hint" id="message-count">0 / 10,000</span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="opening-date" class="form-label">
+                Opening Date <span class="required-mark" aria-hidden="true">*</span>
+              </label>
+              <input
+                type="date"
+                id="opening-date"
+                name="openingDate"
+                class="form-input"
+                required
+                aria-describedby="date-help date-error"
+              >
+              <p class="field-help" id="date-help">Select a future date. Past dates and today cannot be chosen.</p>
+              <span class="field-error" id="date-error" role="alert"></span>
+            </div>
+          </div>
+
+          <fieldset class="form-group mood-fieldset">
+            <legend class="form-label">
+              Current Mood <span class="optional-tag">(Optional)</span>
+            </legend>
+            <div class="mood-grid" id="mood-options">
+              <button type="button" class="mood-chip" data-mood="Hopeful" aria-pressed="false">Hopeful</button>
+              <button type="button" class="mood-chip" data-mood="Grateful" aria-pressed="false">Grateful</button>
+              <button type="button" class="mood-chip" data-mood="Reflective" aria-pressed="false">Reflective</button>
+              <button type="button" class="mood-chip" data-mood="Calm" aria-pressed="false">Calm</button>
+              <button type="button" class="mood-chip" data-mood="Excited" aria-pressed="false">Excited</button>
+              <button type="button" class="mood-chip" data-mood="Determined" aria-pressed="false">Determined</button>
+            </div>
+            <input type="hidden" id="letter-mood" name="mood" value="">
+          </fieldset>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-lg" id="save-capsule-btn">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="11" width="16" height="10" rx="2"/>
+                <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+              </svg>
+              Save Time Capsule
+            </button>
+            <button type="button" class="btn btn-ghost" data-go="home">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== MY CAPSULES VIEW ==================== -->
+    <section id="view-capsules" class="view" aria-labelledby="capsules-heading">
+      <div class="container">
+        <div class="capsules-header">
+          <div>
+            <p class="eyebrow">Your Archive</p>
+            <h1 id="capsules-heading" class="section-title">My Time Capsules</h1>
+            <p class="section-subtitle" id="capsules-subtitle">
+              Letters waiting for their day to unfold.
+            </p>
+          </div>
+          <button type="button" class="btn btn-primary" data-go="create">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14"/>
+            </svg>
+            New Letter
+          </button>
+        </div>
+
+        <div class="toolbar" id="capsules-toolbar">
+          <div class="search-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"/>
+              <path d="M20 20l-3.5-3.5"/>
+            </svg>
+            <input
+              type="search"
+              id="search-input"
+              class="search-input"
+              placeholder="Search by title, mood, or date..."
+              aria-label="Search saved letters"
+            >
+          </div>
+
+          <div class="filter-group" role="tablist" aria-label="Filter capsules by status">
+            <button type="button" class="filter-btn active" role="tab" aria-selected="true" data-filter="all">
+              All <span class="filter-count" id="filter-count-all">0</span>
+            </button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="locked">
+              Locked <span class="filter-count" id="filter-count-locked">0</span>
+            </button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="unlocked">
+              Unlocked <span class="filter-count" id="filter-count-unlocked">0</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="capsules-grid" class="capsules-grid" aria-live="polite"></div>
+
+        <!-- Empty state when there are zero capsules saved -->
+        <div id="empty-state" class="empty-state" hidden>
+          <div class="empty-illustration" aria-hidden="true">
+            <svg viewBox="0 0 88 68" width="88" height="68" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="6" y="12" width="76" height="50" rx="8" fill="#FFFFFF" stroke="#D5CBE8" stroke-width="2"/>
+              <path d="M8 16L44 41L80 16" stroke="#C3B1E1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="44" cy="40" r="8" fill="#EDE8F5" stroke="#B7A3D8" stroke-width="1.5"/>
+              <path d="M44 37v3.5l2.2 1.3" stroke="#6E5A99" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h2 class="empty-title">No time capsules yet</h2>
+          <p class="empty-text">
+            Your future self is waiting to hear from you. Write your first letter and seal it for a day ahead.
+          </p>
+          <button type="button" class="btn btn-primary" data-go="create">Create Your First Time Capsule</button>
+        </div>
+
+        <!-- Empty state when search/filter returns no matches -->
+        <div id="no-results-state" class="empty-state" hidden>
+          <div class="empty-illustration" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="60" height="60" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="28" cy="28" r="18" fill="#FFFFFF" stroke="#D5CBE8" stroke-width="2"/>
+              <path d="M41 41l12 12" stroke="#B7A3D8" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h2 class="empty-title">No matching letters found</h2>
+          <p class="empty-text">Try adjusting your search or switching the filter to see your saved capsules.</p>
+          <button type="button" class="btn btn-secondary" id="clear-filters-btn">Clear Search &amp; Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== LETTER REVEAL VIEW ==================== -->
+    <section id="view-reveal" class="view" aria-labelledby="reveal-title">
+      <div class="container container-narrow">
+        <div class="reveal-topbar">
+          <button type="button" class="btn btn-ghost" data-go="capsules">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 12H5M11 6l-6 6 6 6"/>
+            </svg>
+            Back to My Capsules
+          </button>
+          <div class="reveal-topbar-actions" id="reveal-topbar-actions">
+            <button type="button" class="btn btn-ghost" id="replay-animation-btn">Replay Opening</button>
+            <button type="button" class="btn btn-danger-ghost" id="reveal-delete-btn">Delete</button>
+          </div>
+        </div>
+
+        <!-- Envelope Opening Animation Stage -->
+        <div id="reveal-stage" class="reveal-stage" hidden>
+          <div class="envelope-stage" id="envelope-stage" aria-live="polite">
+            <div class="reveal-envelope" id="reveal-envelope">
+              <div class="rev-env-back"></div>
+              <div class="rev-env-letter">
+                <p class="rev-letter-eyebrow">A letter from your past</p>
+                <p class="rev-letter-preview-title" id="rev-preview-title"></p>
+                <div class="rev-letter-lines" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </div>
+              </div>
+              <div class="rev-env-front"></div>
+              <div class="rev-env-flap"></div>
+              <div class="rev-env-seal" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 20.5s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10.5c0 5.6-7 10-7 10Z"/>
+                </svg>
+              </div>
+            </div>
+            <p class="reveal-hint" id="reveal-hint">Unsealing your letter...</p>
+          </div>
+
+          <article class="unfolded-letter" id="unfolded-letter" aria-hidden="true">
+            <header class="unfolded-header">
+              <div class="unfolded-badges">
+                <span class="status-badge status-unlocked">Unlocked</span>
+                <span class="mood-badge" id="reveal-mood" hidden></span>
+              </div>
+              <h1 id="reveal-title" class="unfolded-title"></h1>
+              <div class="unfolded-dates">
+                <div class="date-item">
+                  <span class="date-label">Written On</span>
+                  <span class="date-value" id="reveal-created-date"></span>
+                </div>
+                <span class="date-sep" aria-hidden="true"></span>
+                <div class="date-item">
+                  <span class="date-label">Opened On</span>
+                  <span class="date-value" id="reveal-opening-date"></span>
+                </div>
+              </div>
+            </header>
+
+            <div class="unfolded-body">
+              <p id="reveal-message" class="unfolded-message"></p>
+            </div>
+
+            <footer class="unfolded-footer">
+              <span class="unfolded-signature">With love from your past self</span>
+            </footer>
+          </article>
+        </div>
+
+        <!-- Locked guard view if someone visits reveal URL early -->
+        <div id="reveal-locked-guard" class="empty-state" hidden>
+          <div class="empty-illustration" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="60" height="60" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="14" y="28" width="36" height="24" rx="6" fill="#FFFFFF" stroke="#C3B1E1" stroke-width="2"/>
+              <path d="M22 28v-6a10 10 0 0 1 20 0v6" stroke="#7E6BA8" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="32" cy="40" r="3" fill="#7E6BA8"/>
+            </svg>
+          </div>
+          <h2 class="empty-title">This letter is still sealed</h2>
+          <p class="empty-text" id="reveal-locked-text">
+            Please wait until the opening date arrives to read this message.
+          </p>
+          <button type="button" class="btn btn-primary" data-go="capsules">Return to My Capsules</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>TimeCapsule &mdash; Letters to My Future Self</p>
+      <p class="footer-note">Saved privately in your browser using LocalStorage.</p>
+    </div>
+  </footer>
+
+  <!-- Delete Confirmation Modal -->
+  <div class="modal-backdrop" id="delete-modal" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title" aria-describedby="delete-modal-desc" hidden>
+    <div class="modal-card">
+      <div class="modal-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 6h18"/>
+          <path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/>
+          <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+          <path d="M10 11v6M14 11v6"/>
+        </svg>
+      </div>
+      <h2 id="delete-modal-title" class="modal-title">Delete this time capsule?</h2>
+      <p id="delete-modal-desc" class="modal-desc">
+        Are you sure you want to permanently remove <strong id="delete-modal-letter-title">this letter</strong>? This action cannot be undone.
+      </p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="cancel-delete-btn">Keep Letter</button>
+        <button type="button" class="btn btn-danger" id="confirm-delete-btn">Delete Forever</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
